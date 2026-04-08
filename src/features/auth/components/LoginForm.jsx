@@ -1,10 +1,20 @@
 
+import { useForm } from "react-hook-form"
+
 export const LoginForm = ({ onForgot }) => {
+
+  const { register, handleSubmit, formState: { errors } } = useForm()
+
+  const onSubmit = (data) => {
+    //mandar información al backend para iniciar sesión
+    console.log(data);
+  }
+
   return (
-    <form action="" className="space-y-5">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       <div>
         <label
-          htmlFor=""
+          htmlFor="emailOrUsername"
           className="block text-sm font-medium text-gray-800 mb-1.5"
         >
           Email o Usuario
@@ -15,7 +25,15 @@ export const LoginForm = ({ onForgot }) => {
           type="text"
           placeholder="corero@ejemplo.com o usuario"
           className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-blue-500"
+          {...register("emailOrUsername",{
+            required: "Este campo es obligatorio",
+          })}
         />
+        {errors.emailOrUsername && (
+          <p className="text-red-600 text-xs mt-1">
+            {errors.emailOrUsername.message}
+          </p>
+        )}
       </div>
 
       <div>
@@ -31,7 +49,15 @@ export const LoginForm = ({ onForgot }) => {
           type="password"
           placeholder="********"
           className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-blue-500"
+          {...register("password", {
+            required: "La contraseña es obligatoria",
+          })}
         />
+        {errors.password && (
+          <p className="text-red-600 text-xs mt-1">
+            {errors.password.message}
+          </p>
+        )}
       </div>
 
       <button

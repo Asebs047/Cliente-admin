@@ -1,8 +1,16 @@
-import React from 'react'
+import { useForm } from "react-hook-form"
 
 export const ForgotPasswordForm = ({ onSwitch }) => {
+
+    const { register, handleSubmit, formState: { errors } } = useForm()
+
+    const onSubmit = (data) => {
+        //mandar información al backend para restablecer contraseña
+        console.log(data);
+    }
+
     return (
-        <form className="space-y-5 ">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 ">
             <div>
                 <label className='block text-sm font-medium text-gray-800 mb-1.5'>
                     Email
@@ -11,7 +19,15 @@ export const ForgotPasswordForm = ({ onSwitch }) => {
                     type="email"
                     placeholder="corero@ejemplo.com"
                     className="w-full px-3 py-2 text-sm border rounded-lg"
+                    {...register("email", {
+                        required: "El email es obligatorio",
+                    })}
                 />
+                {errors.email && (
+                    <p className="text-red-600 text-xs mt-1">
+                        {errors.email.message}
+                    </p>
+                )}
             </div>
 
             <button 
